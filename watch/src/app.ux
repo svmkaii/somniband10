@@ -1,0 +1,8 @@
+<script>
+export default {
+  onCreate() { console.log('SomniBand probe created') },
+  onHide() { console.log('Background: data capture NOT guaranteed; do not use as alarm') },
+  onDestroy() { console.log('SomniBand probe destroyed') },
+  onError(e) { console.error('SomniBand', e) }
+}
+</script>

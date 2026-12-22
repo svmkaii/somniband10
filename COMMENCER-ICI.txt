@@ -1,0 +1,27 @@
+SOMNIBAND 10 — TEST DES ETATS NATIFS XIAOMI — v0.7
+
+OBJECTIF : recevoir 2/78 (etat demande) et 2/79 (etat spontane, si envoye par la Band 10).
+
+SUR MAC :
+1. Dezippe l’archive.
+2. Mac avec Xcode installe et iPhone accessible en USB.
+3. Double-clique sur Installer-SomniBand-Mac.command (ou lance-le dans Terminal avec bash).
+4. Le script clone Freeband, applique l'extension et ouvre Xcode.
+5. Xcode > Signing & Capabilities : choisis ton Apple Team ; en haut choisis ton iPhone ; clique Run.
+6. Sur iPhone : ouvre Freeband, charge ton dossier Mi Fitness depuis Fichiers pour obtenir la cle locale.
+7. NE DISSOCIE PAS TA MONTRE. Ferme temporairement Mi Fitness du multitache pendant Freeband.
+8. Dans Freeband > Band > SomniBand · sommeil natif > Demarrer le suivi natif.
+9. Garde l'iPhone allume et l'app au premier plan pendant un test court.
+10. Exporte Enregistrer le journal Xiaomi (.json) dans Fichiers > Sur mon iPhone.
+11. Recupere ce fichier sur Mac et ouvre-le avec Analyser-Journal-Mac.command.
+
+SUR WINDOWS : l'outil Vela dans watch/ ne sait PAS lire ces messages de sommeil ; il ne peut
+pas remplacer ce test avec iPhone. Le Mac/Xcode est necessaire au diagnostic iOS.
+
+RETOUR ARRIERE : lance Restaurer-Freeband-Mac.command puis supprime l'app de l'iPhone si besoin.
+Cela ne modifie pas le firmware ; Mi Fitness peut etre rouvert normalement.
+
+AUCUN REVEIL FIABLE AUJOURD'HUI : connexion en arriere-plan et fonctionnement 8h non verifies.
+Garde toujours une alarme normale independante.
+
+README.md : instructions detaillees et limites.

@@ -1,0 +1,32 @@
+import Foundation
+
+func test(_ condition: @autoclosure () -> Bool, _ message: String) {
+    if !condition() { fatalError("ÉCHEC : " + message) }
+}
+let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+var c = SomniBandNativeCounter()
+c.ingest(at: t0, asleep: false, worn: true)
+c.ingest(at: t0.addingTimeInterval(30), asleep: true, worn: true)
+test(c.sleepSeconds == 0, "pas de compteur avant endormissement")
+c.ingest(at: t0.addingTimeInterval(60), asleep: true, worn: true)
+test(c.sleepSeconds == 30, "compter sommeil confirmé")
+c.ingest(at: t0.addingTimeInterval(90), asleep: false, worn: true)
+test(c.sleepSeconds == 60, "sommeil jusqu'au réveil")
+c.ingest(at: t0.addingTimeInterval(120), asleep: false, worn: true)
+test(c.sleepSeconds == 60, "pause éveil")
+c.ingest(at: t0.addingTimeInterval(150), asleep: true, worn: true)
+c.ingest(at: t0.addingTimeInterval(180), asleep: true, worn: true)
+test(c.sleepSeconds == 90, "reprise sommeil")
+test(c.reached(1), "seuil")
+c.ingest(at: t0.addingTimeInterval(190), asleep: true, worn: false)
+c.ingest(at: t0.addingTimeInterval(220), asleep: true, worn: false)
+test(c.sleepSeconds == 100, "pas d'accumulation quand non porté")
+c.ingest(at: t0.addingTimeInterval(500), asleep: true, worn: true)
+test(c.sleepSeconds == 100 && c.gapCount == 1, "coupure BT non comptée")
+c.ingest(at: t0.addingTimeInterval(530), asleep: nil, worn: nil)
+test(c.sleepSeconds == 100, "état inconnu suspend")
+c.ingest(at: t0.addingTimeInterval(560), asleep: true, worn: true)
+test(c.sleepSeconds == 100, "inconnu ne comble pas le trou")
+test(c.isFresh(at: t0.addingTimeInterval(600)), "signal frais")
+test(!c.isFresh(at: t0.addingTimeInterval(800)), "signal périmé")
+print("Tests moteur natif : OK")

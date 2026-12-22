@@ -1,0 +1,9 @@
+{
+  "format": "somniband-stages-v1",
+  "device": "EXEMPLE FICTIF / PAS UNE DONNEE XIAOMI REELLE",
+  "records": [
+    {"startMs": 1792886400000, "endMs": 1792893600000, "stage": "light"},
+    {"startMs": 1792893600000, "endMs": 1792895400000, "stage": "awake"},
+    {"startMs": 1792895400000, "endMs": 1792913400000, "stage": "deep"}
+  ]
+}

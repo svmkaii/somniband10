@@ -1,0 +1,30 @@
+name: SomniBandAudit
+options:
+  bundleIdPrefix: dev.somniband
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  SomniBandAudit:
+    type: application
+    platform: iOS
+    sources:
+      - path: SomniBandAudit
+    entitlements:
+      path: SomniBandAudit/SomniBandAudit.entitlements
+    info:
+      path: SomniBandAudit/Info.plist
+      properties:
+        CFBundleDisplayName: SomniBand Diagnostic
+        NSHealthShareUsageDescription: "Afficher localement les horaires de sommeil transmis à Apple Santé et vérifier leur fraîcheur. Aucune donnée n'est envoyée sur Internet."
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [healthkit]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.somniband.audit
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO

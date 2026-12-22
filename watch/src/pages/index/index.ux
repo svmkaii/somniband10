@@ -1,0 +1,237 @@
+<template>
+  <div class="page">
+    <div class="head"><text class="moon">◒</text><text class="brand">SOMNIBAND v0.6</text></div>
+    <list class="body">
+      <list-item type="hero" class="hero"><div class="column">
+        <text class="micro">OBJECTIF SOMMEIL NET</text>
+        <text class="value">{{ goalLabel }}</text>
+        <text class="hint">Compteur : sommeil natif Xiaomi</text>
+      </div></list-item>
+      <list-item type="goal" class="actions"><div class="row">
+        <text class="btn" onclick="decreaseGoal">- 15m</text>
+        <text class="btn" onclick="increaseGoal">+ 15m</text>
+      </div></list-item>
+      <list-item type="state" class="tile"><div class="column">
+        <text class="micro">PROGRESSION</text>
+        <text class="status">{{ statusText }}</text>
+        <text class="hint">{{ progressText }}</text>
+      </div></list-item>
+      <list-item type="pattern" class="option"><div class="column">
+        <text class="micro">MOTIF DE VIBRATION</text>
+        <text class="btn" onclick="cyclePattern">{{ patternLabel }}</text>
+      </div></list-item>
+      <list-item type="repeats" class="option"><div class="column">
+        <text class="micro">NOMBRE DE CYCLES</text>
+        <div class="row"><text class="btn" onclick="lessRepeats">-</text><text class="status">{{ repeatLabel }}</text><text class="btn" onclick="moreRepeats">+</text></div>
+      </div></list-item>
+      <list-item type="interval" class="option"><div class="column">
+        <text class="micro">DELAI ENTRE CYCLES</text>
+        <text class="btn" onclick="cycleInterval">{{ intervalLabel }}</text>
+      </div></list-item>
+      <list-item type="preview" class="actions"><div class="row">
+        <text class="btn" onclick="previewVibration">Essayer vibrations</text>
+        <text class="btn" onclick="silenceVibration">Stop</text>
+      </div></list-item>
+      <list-item type="native" class="tile"><div class="column">
+        <text class="micro">SOMMEIL NATIF XIAOMI</text>
+        <text class="status">FLUX VIA IPHONE UNIQUEMENT</text>
+        <text class="hint">2/78 et 2/79 via Freeband sur iPhone.</text>
+      </div></list-item>
+      <list-item type="demo" class="actions"><div class="row">
+        <text class="btn" onclick="addDemoSleep">+30m sommeil</text>
+      </div></list-item>
+      <list-item type="demoawake" class="actions"><div class="row">
+        <text class="btn" onclick="addDemoAwake">+15m reveil</text>
+      </div></list-item>
+      <list-item type="stop" class="actions"><div class="row">
+        <text class="btn" onclick="silenceVibration">Arreter l'alerte</text>
+        <text class="btn" onclick="resetTrial">Remise a zero test</text>
+      </div></list-item>
+      <list-item type="fallback" class="tile"><div class="column">
+        <text class="micro">REVEIL NORMAL DE SECOURS</text>
+        <text class="status">{{ fallbackTime }}</text>
+        <text class="btn" onclick="setFallback">Creer 08:00 (confirmation)</text>
+      </div></list-item>
+      <list-item type="warning" class="notice"><div class="column">
+        <text class="warning">ATTENTION : PROTOTYPE</text>
+        <text class="hint">Essais manuels uniquement.</text>
+        <text class="hint">Pas de lecture Xiaomi dans Vela.</text>
+        <text class="hint">Conserver une vraie alarme.</text>
+      </div></list-item>
+    </list>
+  </div>
+</template>
+
+<script>
+import storage from '@system.storage'
+import vibrator from '@system.vibrator'
+import alarm from '@system.alarm'
+import { createSession, ingestInterval, normalizeSettings, getProgress, planVibrations, stopAlarm } from '../../common/sleep-controller'
+import { LIVE_NATIVE_PROVIDER_AVAILABLE, subscribeToLiveXiaomiSleep } from '../../common/xiaomi-native-sleep'
+
+const M = 60000
+const ORDER = ['doux', 'double', 'long', 'intense']
+const INTERVALS = [1, 2, 5, 10]
+export default {
+  private: {
+    goalMinutes: 480, pattern: 'double', repeats: 3, repeatIntervalMinutes: 2,
+    goalLabel: '8 h 00', patternLabel: 'Double', repeatLabel: '3 cycles', intervalLabel: '2 min',
+    statusText: 'En attente de sommeil', progressText: '0 / 480 min',
+    liveInfo: 'Source native indisponible', fallbackTime: '08:00'
+  },
+  onInit() {
+    this._timers = []
+    this._session = createSession(this.currentSettings())
+    this._demoCursor = Date.now()
+    this.renderState()
+    storage.get({ key: 'somni_cfg_v2', success: (raw) => {
+      try {
+        const c = normalizeSettings(JSON.parse(raw))
+        this.goalMinutes = c.goalMinutes; this.pattern = c.pattern
+        this.repeats = c.repeats; this.repeatIntervalMinutes = c.repeatIntervalMinutes
+        this.resetTrial()
+      } catch (e) { console.log('Defaults: ', e) }
+    } })
+  },
+  onHide() {
+    // Vela ne garantit pas l'execution du capteur ou des timers en arriere-plan.
+    this.clearTimers()
+    if (this._session && this._session.status === 'ringing') stopAlarm(this._session, Date.now())
+    this.liveInfo = 'Pausee: app en arriere-plan'
+    this.renderState()
+  },
+  onDestroy() { this.clearTimers() },
+  currentSettings() {
+    return normalizeSettings({ goalMinutes: this.goalMinutes, pattern: this.pattern,
+      repeats: this.repeats, repeatIntervalMinutes: this.repeatIntervalMinutes })
+  },
+  save() { storage.set({ key: 'somni_cfg_v2', value: JSON.stringify(this.currentSettings()) }) },
+  renderState() {
+    const goal = this.goalMinutes
+    this.goalLabel = Math.floor(goal / 60) + ' h ' + String(goal % 60).padStart(2, '0')
+    const names = { doux: 'Doux · 2 courtes', double: 'Double · court + long',
+      long: 'Long · 1 longue', intense: 'Fort · 3 longues' }
+    this.patternLabel = names[this.pattern] || 'Double'
+    this.repeatLabel = this.repeats + ' cycle(s)'
+    this.intervalLabel = this.repeatIntervalMinutes + ' min entre cycles'
+    const p = getProgress(this._session)
+    this.progressText = Math.floor(p.sleepMinutes) + ' / ' + this.goalMinutes +
+      ' min, eveil ' + Math.floor(p.awakeMinutes) + ' min'
+    if (p.status === 'waiting') this.statusText = 'Non actif - mode TEST'
+    if (p.status === 'sleeping') this.statusText = 'Sommeil TEST en cours'
+    if (p.status === 'awake') this.statusText = 'Pause / eveil TEST'
+    if (p.status === 'ringing') this.statusText = 'SEUIL ATTEINT - REVEIL'
+    if (p.status === 'stopped') this.statusText = 'Alerte arretee'
+  },
+  updateConfig(c) {
+    const v = normalizeSettings(c)
+    this.goalMinutes = v.goalMinutes; this.pattern = v.pattern
+    this.repeats = v.repeats; this.repeatIntervalMinutes = v.repeatIntervalMinutes
+    this.save()
+    // Reinitialisation exigee pour ne pas changer de cible durant une nuit active.
+    this.resetTrial()
+  },
+  decreaseGoal() { this.updateConfig({ ...this.currentSettings(), goalMinutes: this.goalMinutes - 15 }) },
+  increaseGoal() { this.updateConfig({ ...this.currentSettings(), goalMinutes: this.goalMinutes + 15 }) },
+  cyclePattern() {
+    const pos = ORDER.indexOf(this.pattern)
+    this.updateConfig({ ...this.currentSettings(), pattern: ORDER[(pos + 1) % ORDER.length] })
+  },
+  lessRepeats() { this.updateConfig({ ...this.currentSettings(), repeats: this.repeats - 1 }) },
+  moreRepeats() { this.updateConfig({ ...this.currentSettings(), repeats: this.repeats + 1 }) },
+  cycleInterval() {
+    const idx = INTERVALS.indexOf(this.repeatIntervalMinutes)
+    this.updateConfig({ ...this.currentSettings(), repeatIntervalMinutes: INTERVALS[(idx + 1) % INTERVALS.length] })
+  },
+  clearTimers() {
+    if (this._timers) for (const id of this._timers) clearTimeout(id)
+    this._timers = []
+  },
+  playPattern(preview) {
+    this.clearTimers()
+    // UNIQUEMENT vibrator.vibrate({mode:'short'|'long'}): start/stop non pris en charge sur Band 10.
+    const start = Date.now() + 250
+    const cfg = this.currentSettings()
+    if (preview) cfg.repeats = 1
+    const events = planVibrations(start, cfg)
+    for (const e of events) {
+      const timeoutId = setTimeout(() => {
+        if (preview || (this._session && this._session.status === 'ringing')) {
+          try { vibrator.vibrate({ mode: e.mode }) } catch (error) { console.warn('vibration', error) }
+        }
+      }, Math.max(0, e.atMs - Date.now()))
+      this._timers.push(timeoutId)
+    }
+  },
+  previewVibration() { this.playPattern(true) },
+  silenceVibration() {
+    this.clearTimers()
+    if (this._session) stopAlarm(this._session, Date.now())
+    this.renderState()
+  },
+  resetTrial() {
+    this.clearTimers()
+    this._session = createSession(this.currentSettings())
+    this._demoCursor = Date.now()
+    this.liveInfo = 'Source native indisponible'
+    this.renderState()
+  },
+  acceptIntervals(intervals) {
+    for (const interval of intervals) {
+      const wasRinging = this._session.status === 'ringing'
+      try { ingestInterval(this._session, interval) } catch (e) {
+        this.liveInfo = 'Erreur donnees; arret test'
+            return
+      }
+      if (!wasRinging && this._session.status === 'ringing') {
+            this.playPattern(false)
+        break
+      }
+    }
+    this.renderState()
+  },
+  addDemoSleep() {
+    const a = this._demoCursor
+    this._demoCursor += 30 * M
+    this.acceptIntervals([{ state: 'sleep', startMs: a, endMs: this._demoCursor }])
+  },
+  addDemoAwake() {
+    const a = this._demoCursor
+    this._demoCursor += 15 * M
+    this.acceptIntervals([{ state: 'awake', startMs: a, endMs: this._demoCursor }])
+  },
+  // No motion-based sleep detection. The Xiaomi native algorithm must be exposed
+  // through a verified real-time API before activating an actual alarm.
+  nativeSleepCapability() { return LIVE_NATIVE_PROVIDER_AVAILABLE },
+  startNativeSleep() {
+    try { subscribeToLiveXiaomiSleep() }
+    catch (e) { this.liveInfo = 'Xiaomi natif non disponible' }
+  },
+  setFallback() {
+    alarm.setAlarm({ hour: 8, minute: 0, message: 'Somni Sec', vibrate: true,
+      success: () => { this.liveInfo = 'Reveil standard 08:00 cree' },
+      fail: (msg, code) => { this.liveInfo = 'Alarme refusee ' + code } })
+  }
+}
+</script>
+
+<style>
+.page { background-color: #07111e; flex-direction: column; }
+.head { height: 32px; padding-top: 8px; flex-direction: row; justify-content: center; align-items: center; }
+.moon { font-size: 17px; color: #73e0d1; margin-right: 5px; }
+.brand { font-size: 10px; color: #e7f4f5; font-weight: bold; }
+.body { width: 100%; flex: 1; }
+.column { flex-direction: column; width: 100%; align-items: center; justify-content: center; }
+.row { width: 100%; flex-direction: row; justify-content: space-around; align-items: center; }
+.hero { height: 74px; background-color: #142639; margin-left: 4px; margin-right: 4px; border-radius: 10px; }
+.actions { height: 42px; margin-left: 4px; margin-right: 4px; }
+.tile { height: 80px; margin-left: 4px; margin-right: 4px; border-radius: 9px; background-color: #142639; }
+.option { height: 59px; margin-left: 4px; margin-right: 4px; border-radius: 9px; background-color: #122333; margin-top: 3px; }
+.micro { color: #80a6bb; font-size: 8px; }
+.value { color: #85f1e0; font-size: 27px; font-weight: bold; }
+.hint { color: #aec3ce; font-size: 8px; text-align: center; }
+.status { color: #f2fafc; font-size: 10px; font-weight: bold; text-align: center; }
+.btn { background-color: #1d4d55; border-radius: 8px; padding-left: 5px; padding-right: 5px; padding-top: 8px; padding-bottom: 8px; color: #e1ffff; font-size: 9px; text-align: center; }
+.notice { height: 72px; margin-left: 4px; margin-right: 4px; border-radius: 8px; background-color: #3d251c; }
+.warning { color: #ffd596; font-size: 9px; font-weight: bold; }
+</style>

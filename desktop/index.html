@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SomniBand 10 v0.4 — Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#090d15;--card:#151c2a;--line:#283344;--mint:#80f1d4;--text:#e7ecf5;--muted:#9caabe;--danger:#f5ad7f;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#172c38,#090d15 56%);color:var(--text);min-height:100vh}.shell{max-width:1260px;margin:0 auto;padding:30px 24px;display:grid;grid-template-columns:230px 1fr;gap:28px}
+aside{background:#101622;border:1px solid var(--line);border-radius:22px;padding:25px 15px;min-height:720px}h1,h2,h3,p{margin-top:0}h1{font-size:28px;letter-spacing:-1px;margin-bottom:10px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18px;padding:0 10px 32px}.sigil{width:35px;height:35px;border-radius:14px;background:#264850;color:var(--mint);display:grid;place-items:center;font-size:22px}.nav{appearance:none;display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--muted);padding:14px;border-radius:11px;cursor:pointer;font-weight:600;margin:3px 0}.nav.active{background:#213542;color:var(--mint)}.aside-foot{font-size:12px;line-height:1.65;color:var(--muted);border-top:1px solid var(--line);margin-top:50px;padding:20px 10px 0}.tag{display:inline-flex;align-items:center;border:1px solid #395a61;border-radius:100px;padding:5px 10px;color:var(--mint);font-size:11px;letter-spacing:.6px;font-weight:700}.warningtag{color:var(--danger);border-color:#694736}main{min-width:0}.intro{padding:13px 4px 21px}.sub{color:var(--muted);line-height:1.55;max-width:780px}.cols{display:grid;grid-template-columns:1.3fr .7fr;gap:17px}.panel{border:1px solid var(--line);background:#131b29dd;border-radius:20px;padding:24px}.panel h2{font-size:17px;letter-spacing:-.3px}.panel p{color:var(--muted);font-size:13px;line-height:1.6}.row{display:flex;align-items:center;justify-content:space-between;gap:13px}.metric{font-weight:760;font-size:39px;letter-spacing:-2px}.muted{color:var(--muted)}.green{color:var(--mint)}.num{font-variant-numeric:tabular-nums}.field{display:block;font-size:12px;color:#b4c1cf;margin:18px 0 7px}input[type=range]{width:100%;accent-color:#74dbc7;cursor:pointer}input[type=number]{width:90px;background:#0b1520;border:1px solid var(--line);border-radius:8px;padding:11px;color:#fff;font-size:15px}button{border:0;background:#234d53;color:#eaffff;border-radius:10px;padding:12px 15px;font-size:13px;font-weight:700;cursor:pointer}button:hover{background:#317078}button.primary{background:#81edce;color:#052f2b}button.primary:hover{background:#a0ffe5}button.secondary{background:#202f40;color:#eaf0f8}button:disabled{opacity:.5;cursor:not-allowed}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#a5e5d9;word-break:break-word}.bar{height:12px;background:#263646;overflow:hidden;border-radius:100px;margin:13px 0}.fill{height:100%;background:linear-gradient(90deg,#2f8192,#79efc9);width:0;transition:width .2s}.episodes{display:flex;height:36px;border-radius:8px;overflow:hidden;background:#273344}.episode.sleep{background:#52cbb2}.episode.awake{background:#d4a36f}.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:8px 0 16px}.dot{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:6px}.pill{border:1px solid #3b5865;border-radius:9px;padding:10px;color:#bee7e0;font-size:12px}.device{width:165px;height:335px;margin:0 auto;background:#070b10;border:7px solid #303640;border-radius:55px;box-shadow:0 16px 37px #0008;display:flex;justify-content:center;align-items:center;text-align:center}.device-inner{width:100%;padding:18px 5px}.device-inner .bignum{font-size:27px;font-weight:800;color:var(--mint)}.steps{counter-reset:step;padding-left:0;list-style:none}.steps li{position:relative;margin-bottom:17px;padding-left:42px;line-height:1.6;color:#bac8d4;font-size:14px}.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:1px;background:#22434d;color:var(--mint);width:29px;height:29px;display:grid;place-items:center;border-radius:9px;font-weight:800;font-size:12px}.alert{border:1px solid #6b4832;background:#3c282026;color:#f5caa5;border-radius:12px;padding:15px;font-size:13px;line-height:1.6}.link{color:var(--mint)}pre{white-space:pre-wrap;overflow:auto;background:#0b111b;border:1px solid #263443;border-radius:12px;padding:16px;line-height:1.7}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mini{padding:14px;background:#192434;border-radius:10px}.mini strong{font-size:19px;display:block;margin:7px 0}.view{display:none}.view.show{display:block}a{color:var(--mint)}.sep{height:1px;background:var(--line);margin:18px 0}.tip{color:var(--muted);font-size:12px}.sticky{margin-top:16px;color:#cdd7e4;font-size:13px;min-height:20px}@media(max-width:800px){.shell{display:block;padding:12px}aside{min-height:auto;margin-bottom:18px}.brand{padding-bottom:12px}.aside-foot{display:none}.cols{display:block}.panel{margin-bottom:15px}.grid3{grid-template-columns:1fr}.nav{display:inline-block;width:auto}}
+</style>
+<style>
+.settings-grid{display:grid;grid-template-columns:1.4fr .9fr 1.3fr;gap:14px;margin:12px 0 4px}select{width:100%;padding:12px 10px;border-radius:10px;background:#091923;color:#eaf9fb;border:1px solid #324758;font-size:12px}.stepper{display:flex;align-items:center;justify-content:space-between;gap:7px}.stepper strong{font-size:19px}.stepper button{padding:11px 15px}.pulse-grid{display:flex;gap:7px;flex-wrap:wrap;min-height:34px;margin-top:12px}.pulse{display:flex;justify-content:center;align-items:center;padding:8px 11px;border-radius:8px;background:#1d3244;color:#bad2db;font-size:11px}.pulse.playing{background:#79edcb;color:#0b2c26;box-shadow:0 0 16px #6be5bf77}.running{border-color:#80f1d4}.notice-red{color:#ffb395}@media(max-width:800px){.settings-grid{grid-template-columns:1fr}}
+</style></head>
+<body><div class="shell"><aside><div class="brand"><div class="sigil">◕</div>SomniBand <span class="green">10</span></div><button class="nav active" data-screen="studio">◉ &nbsp; Laboratoire sommeil</button><button class="nav" data-screen="band">▣ &nbsp; Application bracelet</button><button class="nav" data-screen="audit">☰ &nbsp; Données réelles</button><button class="nav" data-screen="transfer">⌁ &nbsp; Installation & transfert</button><button class="nav" data-screen="restore">↶ &nbsp; Retour à l'origine</button><div class="aside-foot"><span class="tag">PROTOTYPE 0.4</span><p>Écrit pour Xiaomi Smart Band 10 standard. Aucun flash du firmware, aucune action Bluetooth automatique.</p></div></aside>
+<main>
+<section id="studio" class="view show"><div class="intro"><span class="tag">SIMULATION FONCTIONNELLE</span><h1>Réveil basé sur les phases Xiaomi.</h1><p class="sub">Simulation du déclenchement dès que les phases Xiaomi de sommeil comptées atteignent ton objectif : aucune minute comptée avant l’endormissement, pause pendant les réveils. Choisis tes vibrations et le nombre de rappels. Simulation hors ligne, sans liaison Bluetooth avec le bracelet.</p></div>
+<div class="cols"><div class="panel"><div class="row"><div><div class="muted">Objectif de sommeil</div><div class="metric num" id="goalDisplay">8 h 00</div></div><span class="tag">SOMMEIL NET</span></div><input id="goal" aria-label="Objectif en minutes" type="range" min="240" max="720" step="15" value="480"><div class="row muted" style="font-size:12px"><span>4 heures</span><span>12 heures</span></div>
+<div class="sep"></div><h2>Vibrations du réveil</h2>
+<div class="settings-grid"><div><label class="field" for="pattern">Motif de vibration</label><select id="pattern"><option value="doux">Doux · 2 courtes</option><option value="double" selected>Double · courte puis longue</option><option value="long">Long · 1 longue</option><option value="intense">Intense · 3 longues</option></select></div>
+<div><label class="field" for="repeats">Nombre de cycles</label><div class="stepper"><button class="secondary" id="lessRepeat">−</button><strong id="repeatsDisplay">3</strong><button class="secondary" id="moreRepeat">+</button></div></div>
+<div><label class="field" for="interval">Intervalle de répétition</label><select id="interval"><option value="1">Toutes les 1 min</option><option value="2" selected>Toutes les 2 min</option><option value="5">Toutes les 5 min</option><option value="10">Toutes les 10 min</option></select></div></div>
+<p class="tip" style="margin:13px 0">Exemple : 3 cycles = une première alerte au seuil + deux rappels. Aucun rappel si tu appuies sur « Arrêter ».</p>
+<div class="btnrow"><button class="secondary" id="testPattern">▶ Aperçu visuel des vibrations</button><button class="secondary" id="stopAlert">■ Arrêter les vibrations</button></div><div id="pulses" class="pulse-grid" aria-live="polite"></div>
+<div class="sep"></div><div class="row"><span class="muted">Sommeil comptabilisé</span><strong id="sleepDisplay">0 h 00</strong></div><div class="bar"><div class="fill" id="progress"></div></div><div class="row"><span class="muted">Éveil détecté / simulé</span><strong id="awakeDisplay">0 min</strong></div>
+<div class="field">Tester la logique</div><div class="btnrow"><button class="primary" id="autoBtn">▶ Simuler une nuit automatiquement</button></div><p class="tip">Scénario : 30 min avant sommeil, phases léger/profond/REM (données Xiaomi simulées), 15 min éveillé, puis déclenchement au seuil net.</p>
+<div class="field">Ou ajouter manuellement des périodes</div><div class="btnrow"><button class="primary" id="sleepBtn">+ 30 min sommeil</button><button class="secondary" id="wakeBtn">+ 15 min éveil</button><button class="secondary" id="resetBtn">Recommencer</button></div><div class="field">Phases simulées dans l’ordre</div><div class="episodes" id="episodes"><span class="muted" style="margin:auto;font-size:12px">Aucune donnée</span></div><div class="legend"><span><span class="dot" style="background:#52cbb2"></span>Sommeil</span><span><span class="dot" style="background:#d4a36f"></span>Éveil</span></div><p id="result" class="pill">En attente d’un scénario.</p><button id="exportBtn">Exporter le scénario JSON</button></div>
+<div class="panel"><h2>Aperçu du bracelet</h2><div class="device"><div class="device-inner"><div style="color:#aed3da;font-size:9px;letter-spacing:2px">SOMNIBAND</div><div class="bignum num" id="watchGoal">8h00</div><div style="font-size:10px;color:#a6b6ca;margin:6px 0 22px">Objectif réglé</div><div style="font-size:10px;color:#74e8ce" id="watchRemain">480 min restantes</div><div class="bar"><div class="fill" id="watchProgress"></div></div><div style="color:#f3a978;font-size:9px">EXPERIMENTAL</div></div></div><p style="margin-top:17px">Cette version refuse toute estimation par mouvements. Le lecteur de sommeil natif Xiaomi en direct n’est pas accessible à ce stade : démonstration exclusivement simulée.</p></div></div></section>
+<section id="band" class="view"><div class="intro"><span class="tag">CODE POUR XIAOMI VELA</span><h1>Une vraie base d’application embarquée.</h1><p class="sub">Le dossier <code>watch/</code> contient le code source Vela adapté à l’écran 212 × 520 px. Il peut être compilé avec l’outil Xiaomi AIoT Toolkit. Le `.rpk` n’est pas précompilé ici.</p></div><div class="grid3"><div class="mini"><span class="muted">Objectif</span><strong>4 à 12 h</strong><small class="muted">Réglable par 30 min</small></div><div class="mini"><span class="muted">Vibration</span><strong>4 motifs</strong><small class="muted">1 à 10 cycles ; de 1 à 10 min</small></div><div class="mini"><span class="muted">Source Xiaomi</span><strong>Native uniquement</strong><small class="muted">Connexion en direct non disponible</small></div></div><div class="panel" style="margin-top:18px"><h2>Construction sur Mac / PC</h2><pre>cd watch
+npm install
+npm run build</pre><p>Le compilateur doit être installé sur ta machine. Le résultat apparaît dans le dossier <code>watch/dist/</code> si la compilation aboutit.</p><p><b>Important :</b> l’application n'accède pas au détecteur de sommeil propriétaire Xiaomi. Le faux détecteur par immobilité a été supprimé. Elle refuse de s'activer tant qu’un accès natif en direct n’existe pas. Utilise une alarme normale pour tout engagement important.</p></div></section>
+<section id="audit" class="view"><div class="intro"><span class="tag">AUDIT HORS LIGNE DES DONNÉES</span><h1>Analyser les phases enregistrées.</h1><p class="sub">Charge un export de notre diagnostic iPhone (Apple Santé) ou un JSON Xiaomi <code>com.xiaomi.sleep_state.delta</code>. Le fichier ne quitte pas ton ordinateur. Une courbe terminée <b>ne prouve pas</b> que la montre partage son sommeil pendant la nuit.</p></div>
+<div class="cols"><div class="panel"><h2>Importer un rapport de sommeil</h2>
+<label class="field" for="auditInput">Fichier JSON local (max. 4 Mo)</label>
+<input id="auditInput" type="file" accept=".json,application/json" style="width:100%;margin:12px 0;color:#bfd5d9"/>
+<div class="btnrow"><button class="secondary" id="auditDemo">Charger un exemple fictif</button><button class="secondary" id="auditExport" disabled>Exporter le diagnostic</button></div>
+<div class="alert" style="margin:18px 0">Ce module ne se connecte pas à la montre. Aucun réveil automatique ne sera déclenché par un enregistrement historique.</div>
+<label class="field" for="auditMode">Comptabilisation</label><select id="auditMode"><option value="session">Une session (nouvelle sieste indépendante)</option><option value="rolling24">Cumul sur 24 heures, selon l'intervalle entre phases</option></select>
+<p class="tip">Le mode « 24 h » regroupe les épisodes séparés de moins de 24 h. Il s'agit d'une simulation de cumul, pas d'une limite glissante calculée à chaque minute.</p>
+<div class="sep"></div><h2>Résultat de l'analyse</h2><p id="auditStatus" role="status">Aucun fichier chargé.</p><div class="grid3"><div class="mini">Phases lues<strong id="auditCount">—</strong></div><div class="mini">Sessions<strong id="auditSessions">—</strong></div><div class="mini">Dernier relevé<strong id="auditLast">—</strong></div></div><div id="auditRows" style="margin-top:14px"></div></div>
+<div class="panel"><h2>Compatibilité réelle</h2>
+<div class="tag warningtag">RÉVEIL AUTONOME NON VALIDÉ</div>
+<p style="margin-top:14px">Le détecteur natif Xiaomi fonctionne sur la montre. Mais la documentation publique ne donne pas de flux temps réel accessible à une Quick App Vela.</p>
+<div class="sep"></div><h2>Diagnostic iPhone</h2>
+<ol class="steps"><li>Sur ton Mac : installe Xcode et XcodeGen.</li><li>Ouvre le projet <code>iphone/</code> et signe l'application avec ton compte Apple.</li><li>Autorise uniquement la <b>lecture</b> du sommeil dans Apple Santé.</li><li>Après ta prochaine sieste, exporte le JSON local, puis importe-le ici.</li></ol>
+<p class="tip">Le projet Freeband peut aussi lire des fichiers internes Xiaomi par Bluetooth sur certains appareils. Son parsing du sommeil pour Band 10 standard n'est pas validé. Freeband ne fait pas partie du ZIP.</p>
+<a href="https://github.com/cobanov/freeband" rel="noreferrer" target="_blank">Voir Freeband / code source</a></div></div></section>
+<section id="transfer" class="view"><div class="intro"><span class="tag warningtag">INSTALLATION IPHONE NON VALIDÉE</span><h1>Installer sans modifier le firmware.</h1><p class="sub">Cette application d’ordinateur prépare et vérifie le code. Elle ne peut pas installer un `.rpk` sur une Band 10 appairée à un iPhone : aucun protocole de transfert compatible iOS n’a été validé.</p></div><div class="cols"><div class="panel"><h2>Procédure disponible avec Android de test</h2><ol class="steps"><li>Compiler le fichier <code>.rpk</code> avec le SDK Xiaomi.</li><li><b>Ne pas changer l’appairage avec ton iPhone</b> : cette étape n’est pas conseillée dans ton cas, car elle peut entraîner une réinitialisation.</li><li>Pour un futur test sur appareil déjà appairé à Android, étudier l’outil communautaire <a target="_blank" rel="noreferrer" href="https://github.com/oryonatan/xiaomi-band-development">xiaomi-band-development</a> : le menu de débogage permet d’essayer l’installation et la désinstallation.</li><li>Contrôler le comportement sur la montre, puis revenir à Mi Fitness sur iPhone si possible.</li></ol><div class="alert">La méthode communautaire est expérimentale. Elle est décrite pour Android/ADB et ne garantit ni compatibilité globale avec tous les firmwares, ni conservation des données lorsque tu changes de téléphone.</div></div><div class="panel"><h2>Diagnostic de sécurité</h2><p>Cette version ne lit et n’écrit aucune mémoire firmware de la montre. Elle n’utilise pas Bluetooth et n’effectue pas de flash.</p><div class="sep"></div><span class="tag warningtag">TRANSFERT BLOQUÉ SUR IPHONE</span><p style="margin-top:14px">Le bouton ne permet pas de simuler une installation. L’action ne sera activée que lorsqu’un mécanisme de transfert vérifié pourra être ajouté.</p><button disabled>Transférer vers la Band 10</button></div></div></section>
+<section id="restore" class="view"><div class="intro"><span class="tag">PLAN DE RECUPERATION</span><h1>Revenir au fonctionnement Xiaomi.</h1><p class="sub">La modification étant prévue comme une application additionnelle, aucun remplacement du firmware n’est requis.</p></div><div class="panel"><h2>Retour en arrière — ordre recommandé</h2><ol class="steps"><li>Si elle est installée, désinstaller seulement l’application SomniBand via le menu de débogage qui a servi à l’ajouter (si cette option est disponible).</li><li>Garder ton compte Mi Fitness actif et synchroniser les données avant toute remise à zéro.</li><li>En dernier recours, sur la montre : <b>Paramètres → Système → Réinitialiser</b> (ou dissocier le bracelet dans Mi Fitness, ce qui le réinitialise).</li><li>Sur l’iPhone, dans <b>Réglages → Bluetooth</b>, oublier l’ancien périphérique Xiaomi si la reconnexion échoue, puis refaire l’appairage depuis Mi Fitness.</li></ol><div class="alert"><b>Attention :</b> remettre à zéro peut effacer des mesures et paramètres non synchronisés. Cela ne restaure PAS un firmware modifié. Ce projet évite totalement cette opération, mais une application tierce ne bénéficie d’aucune garantie constructeur.</div></div></section>
+<div class="sticky" id="toast"></div></main></div>
+<script src="core.js"></script>
+<script src="audit.js"></script>
+<script>
+(() => {
+  'use strict';
+  const {createSession,ingestInterval,stopAlarm,planVibrations,getProgress,normalizeSettings,parseXiaomiSleepPoint,NATIVE_SLEEP_DATA_TYPE}=window.SomniCore;
+  const {audit:auditReport}=window.SomniAudit;
+  const $=id=>document.getElementById(id);
+  const views=[...document.querySelectorAll('.view')],buttons=[...document.querySelectorAll('.nav')];
+  for(const b of buttons) b.addEventListener('click',()=>{
+    for(const v of views)v.classList.toggle('show',v.id===b.dataset.screen);
+    for(const n of buttons)n.classList.toggle('active',n===b);
+  });
+  const M=60000;
+  let options=normalizeSettings({}),session=createSession(options),periods=[],now=Date.UTC(2026,9,25,22,0);
+  let pendingPreview=[];
+  function toast(msg){$('toast').textContent=msg;}
+  const hm=(min)=>Math.floor(min/60)+' h '+String(Math.floor(min%60)).padStart(2,'0');
+  function safeSave(){try{localStorage.setItem('somniband_v03',JSON.stringify(options));}catch(e){}}
+  try{const stored=localStorage.getItem('somniband_v03');if(stored)options=normalizeSettings(JSON.parse(stored));}catch(e){}
+  function reset(){stopPreview();session=createSession(options);periods=[];now=Date.UTC(2026,9,25,22,0);update();}
+  function configure(){options=normalizeSettings({goalMinutes:+$('goal').value,pattern:$('pattern').value,repeats:options.repeats,repeatIntervalMinutes:+$('interval').value});safeSave();reset();if(auditRaw)refreshAudit();}
+  function addInterval(state,duration){
+    if(session.status==='ringing'||session.status==='stopped'){toast('Seuil déjà atteint. Recommence un test pour changer la nuit.');return;}
+    const e={state,startMs:now,endMs:now+duration*M};now=e.endMs;periods.push(e);
+    ingestInterval(session,e);
+    if(session.status==='ringing'){toast('Le seuil a déclenché le réveil simulé : '+options.repeats+' cycle(s).');renderPulses(false);}
+    else toast('Période ajoutée. Compteur actualisé.');
+    update();
+  }
+  function update(){
+    $('goal').value=options.goalMinutes;$('pattern').value=options.pattern;$('interval').value=options.repeatIntervalMinutes;
+    $('repeatsDisplay').textContent=String(options.repeats);
+    const p=getProgress(session);
+    $('goalDisplay').textContent=hm(options.goalMinutes);$('watchGoal').textContent=hm(options.goalMinutes).replace(/ /g,'');
+    $('sleepDisplay').textContent=hm(p.sleepMinutes);$('awakeDisplay').textContent=Math.floor(p.awakeMinutes)+' min';
+    $('progress').style.width=$('watchProgress').style.width=(p.progress*100)+'%';
+    $('watchRemain').textContent=session.status==='ringing'?'SEUIL ATTEINT':Math.ceil(p.remainingMinutes)+' min restantes';
+    const zone=$('episodes');zone.replaceChildren();const total=periods.reduce((n,e)=>n+(e.endMs-e.startMs),0);
+    if(!total){const hint=document.createElement('span');hint.textContent='Aucune donnée';hint.style='margin:auto;color:#9aaec0;font-size:12px';zone.appendChild(hint)}
+    for(const e of periods){const el=document.createElement('div');el.className='episode '+e.state;el.style.width=(100*(e.endMs-e.startMs)/total)+'%';el.title=(e.state==='sleep'?'Sommeil':e.state==='awake'?'Éveil':'Inconnu')+' '+Math.round((e.endMs-e.startMs)/M)+' min';zone.appendChild(el)}
+    const when=p.reachedAtMs!==null?new Date(p.reachedAtMs).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'}):'—';
+    $('result').textContent=session.status==='waiting'?"En attente du début du sommeil. Le temps éveillé avant de dormir ne compte pas.":
+      session.status==='ringing'?`Objectif atteint à ${when} (simulation). Vibration ${options.pattern}, ${options.repeats} cycle(s), toutes les ${options.repeatIntervalMinutes} min.`:
+      session.status==='stopped'?"Réveil arrêté. Aucun autre rappel en cours.":
+      `Sommeil accumulé : ${hm(p.sleepMinutes)}. Il reste ${hm(p.remainingMinutes)} de sommeil, éveils exclus.`;
+    $('result').classList.toggle('running',session.status==='ringing');
+  }
+  function stopPreview(){for(const t of pendingPreview)clearTimeout(t);pendingPreview=[];$('pulses').replaceChildren();}
+  function renderPulses(animate=true){
+    stopPreview();const pulses=planVibrations(0,{...options,repeats:1});
+    for(const pulse of pulses){const el=document.createElement('span');el.className='pulse';el.textContent=pulse.mode==='long'?'▬ Longue':'• Courte';$('pulses').appendChild(el);
+      if(animate){pendingPreview.push(setTimeout(()=>el.classList.add('playing'),pulse.atMs));pendingPreview.push(setTimeout(()=>el.classList.remove('playing'),pulse.atMs+450));}}
+    if(animate){toast('Aperçu visuel uniquement. Aucune vibration envoyée au bracelet.');}
+  }
+  function simulateNight(){
+    reset();
+    // OFFLINE MOCK: this mirrors Xiaomi's documented cloud-stage schema,
+    // not live stages actually received from a Xiaomi Smart Band 10.
+    function pushStage(minutes, xiaomiCode){
+      if(session.status==='ringing') return;
+      const record={dataTypeName:NATIVE_SLEEP_DATA_TYPE,startTime:now,
+        endTime:now+minutes*M,value:[{fieldName:'sleep_state',integerValue:xiaomiCode}]};
+      now=record.endTime;
+      const normalized=parseXiaomiSleepPoint(record);
+      periods.push(normalized);
+      ingestInterval(session,normalized);
+    }
+    pushStage(30,0); // Awake before first Xiaomi-detected sleep
+    let left=options.goalMinutes,i=0;
+    const phases=[3,2,4]; // 3 light, 2 deep, 4 REM per Xiaomi health-cloud docs
+    const chunks=[90,45,70];
+    while(left>0 && session.status!=='ringing'){
+      const n=Math.min(left,chunks[i%3]);
+      pushStage(n,phases[i%3]);left-=n;
+      if(i===1)pushStage(15,5); // awake interruption, excluded
+      i++;
+    }
+    toast('Données de phases Xiaomi SIMULÉES : calcul terminé. Aucun capteur consulté.');
+    update();if(session.status==='ringing')renderPulses(true);
+  }
+  $('goal').oninput=configure;$('pattern').onchange=configure;$('interval').onchange=configure;
+  $('lessRepeat').onclick=()=>{options.repeats=Math.max(1,options.repeats-1);safeSave();reset()};
+  $('moreRepeat').onclick=()=>{options.repeats=Math.min(10,options.repeats+1);safeSave();reset()};
+  $('sleepBtn').onclick=()=>addInterval('sleep',30);$('wakeBtn').onclick=()=>addInterval('awake',15);
+  $('autoBtn').onclick=simulateNight;$('resetBtn').onclick=()=>{reset();toast('Simulation réinitialisée.');};
+  $('testPattern').onclick=()=>renderPulses(true);
+  $('stopAlert').onclick=()=>{stopAlarm(session,now);stopPreview();update();toast('Aperçu interrompu et alertes simulées arrêtées.');};
+  $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({settings:options,session,episodes:periods,note:'DONNEES XIAOMI SIMULEES : aucune lecture en direct sur la montre ni installation'},null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='somniband-v03-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+  // Import local de rapports d'historique : ne déclenche JAMAIS de vibration réelle.
+  let auditRaw=null,auditResult=null;
+  function safeDate(ms){return new Date(ms).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});}
+  function refreshAudit(){
+    if(!auditRaw)return;
+    try{
+      auditResult=auditReport(auditRaw,{goalMinutes:options.goalMinutes,mode:$('auditMode').value||'session'});
+      $('auditStatus').textContent='Historique analysé : '+auditResult.source+'. Aucune alarme ne peut être déclenchée ici.';
+      $('auditCount').textContent=String(auditResult.intervalCount);
+      $('auditSessions').textContent=String(auditResult.sessions.length);
+      $('auditLast').textContent=safeDate(auditResult.lastRecordAtMs);
+      const target=$('auditRows');target.replaceChildren();
+      for(let i=0;i<auditResult.sessions.length;i++){
+        const item=auditResult.sessions[i],div=document.createElement('div');
+        div.className='mini';div.style.marginBottom='9px';
+        const heading=document.createElement('strong');heading.textContent='Session '+(i+1)+' : '+hm(item.sleepMinutes)+' dormies';
+        const details=document.createElement('p');
+        details.textContent=safeDate(item.startMs)+' → '+safeDate(item.endMs)+' · Éveil : '+hm(item.awakeMinutes)+
+          ' · Objectif : '+(item.reachedAtMs?safeDate(item.reachedAtMs)+' (rétrospectif)':'non atteint');
+        div.appendChild(heading);div.appendChild(details);target.appendChild(div);
+      }
+      $('auditExport').disabled=false;
+    }catch(error){
+      auditResult=null;$('auditStatus').textContent='Import refusé : '+error.message;
+      $('auditExport').disabled=true;$('auditCount').textContent='—';$('auditSessions').textContent='—';$('auditLast').textContent='—';$('auditRows').replaceChildren();
+    }
+  }
+  $('auditInput').addEventListener('change',async function(){
+    const file=this.files&&this.files[0];if(!file)return;
+    if(file.size>4*1024*1024){$('auditStatus').textContent='Fichier refusé : 4 Mo maximum.';return;}
+    try{auditRaw=JSON.parse(await file.text());refreshAudit();}catch(error){$('auditStatus').textContent='Lecture impossible : '+error.message;}
+  });
+  $('auditDemo').onclick=()=>{
+    const base=Date.now()-10*60*M;
+    const r=(a,b,stage)=>({startMs:base+a*M,endMs:base+b*M,stage});
+    auditRaw={format:'somniband-stages-v1',device:'EXEMPLE FICTIF',records:[r(0,120,'light'),r(120,150,'awake'),r(150,310,'deep'),r(310,510,'rem')]};
+    refreshAudit();toast('Exemple 100 % fictif chargé, sans données du bracelet.');
+  };
+  $('auditMode').onchange=refreshAudit;
+  $('auditExport').onclick=()=>{
+    if(!auditResult)return;
+    const blob=new Blob([JSON.stringify(auditResult,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='somniband-audit-local.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  };
+  update();
+})();
+</script></body></html>
